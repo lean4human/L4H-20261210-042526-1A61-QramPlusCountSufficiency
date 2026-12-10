@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042526-1A61-QramPlusCountSufficiency",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n,t\\ge 1$ be integers and let $m_0,m_1\\in\\{0,\\ldots,2^n\\}$ be the two exact weights, with prior probability $1/2$ for each hypothesis. Given any binary quantum test $\\{E,I-E\\}$ on the $t$ address registers with $0\\le E\\le I$, use the first outcome to decide for $m_0$ and the second for $m_1$. Its success probability is\n\n$$\nP_{\\mathrm{succ}}(E)=\\tfrac12\\operatorname{Tr}(\\rho_{m_0}^{(t)}E)\n+\\tfrac12\\operatorname{Tr}(\\rho_{m_1}^{(t)}(I-E)).\n$$\n\nDoes every such test admit a deterministic decision rule $g\\colon\\{0,\\ldots,t\\}\\to\\{0,1\\}$ using only the number of plus outcomes and achieving $P_{\\mathrm{succ}}(E_g)\\ge P_{\\mathrm{succ}}(E)$, where $g(k)=1$ decides for $m_0$?",
+          "title": "Plus-count sufficiency for universal QRAM bias discrimination",
+          "value": "The count compresses the outcomes of a simple per-register measurement. The question asks whether this compression preserves the best achievable discrimination success when the queries share one unknown memory."
+        },
+        "zh": {
+          "statement": "设 $n,t\\ge 1$ 为整数，$m_0,m_1\\in\\{0,\\ldots,2^n\\}$ 为两个精确重量，两个假设的先验概率各为 $1/2$。对 $t$ 个地址寄存器上的任意二元量子检验 $\\{E,I-E\\}$，其中 $0\\le E\\le I$，第一个结果判为 $m_0$，第二个结果判为 $m_1$。其成功概率为\n\n$$\nP_{\\mathrm{succ}}(E)=\\tfrac12\\operatorname{Tr}(\\rho_{m_0}^{(t)}E)\n+\\tfrac12\\operatorname{Tr}(\\rho_{m_1}^{(t)}(I-E)).\n$$\n\n对每个这样的检验，是否都存在一个只使用加号结果个数的确定性判决规则 $g\\colon\\{0,\\ldots,t\\}\\to\\{0,1\\}$，使得 $P_{\\mathrm{succ}}(E_g)\\ge P_{\\mathrm{succ}}(E)$？约定 $g(k)=1$ 时判为 $m_0$。",
+          "title": "通用量子随机存取存储器偏置类判别中的加号计数充分性",
+          "value": "计数统计压缩了逐寄存器测量的结果。本题问的是，当多次查询共享同一个未知存储器时，这项压缩能否保留可达到的最高判别成功概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Leonardo Bohac"
+        ],
+        "locator": "arXiv:2512.17503v1, p. 8, Remark 5.3, the clause asking whether the plus-count statistic is sufficient, for equal hypothesis priors as in Theorem 5.1(c).",
+        "path": "README.md",
+        "prior_credit": "Leonardo Bohac posed the sufficiency question. TrureTuring’s fixed declaration QramCountStatisticInsufficiency.result refutes the equal-prior assertion with a four-address, two-copy example.",
+        "revision": "940dae789a1dd5a10f72344c876e53feabf44843",
+        "sha256": "0412f60ebda7acc150c42ec256d90d871f1d63b87f0e2d8db4ed85785b7c4277"
+      },
+      "state": "preparing",
+      "target_digest": "f7292984df70f8d4a3347b23f921be4d8021e5eb641f033805d2e302f9b8806c"
+    }
+  }
 }
