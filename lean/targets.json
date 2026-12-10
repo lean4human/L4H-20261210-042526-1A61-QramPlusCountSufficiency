@@ -24,6 +24,30 @@
           "value": "计数统计压缩了逐寄存器测量的结果。本题问的是，当多次查询共享同一个未知存储器时，这项压缩能否保留可达到的最高判别成功概率。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes t = 1, weights zero and 2^n, identical weights and complementary weights. Counts zero and t correspond to the all-complement and all-plus position patterns.",
+        "correspondence": {
+          "conclusion": "For each joint effect there must exist a Boolean decision on the observed count whose equal-prior success is at least that of the effect. The frozen target asserts sufficiency in the affirmative direction.",
+          "correspondence": "Indexing p by m divided by N and expanding the class expectation and the count effects into finite sums matches the Lean matrices entry by entry. The real traces give the same Born-rule success probability.",
+          "definitions": "Definition 3.3 fixes the weight classes. Section 3.2 supplies uniform persistent sampling. Lemma 2.4 and Eq. (13) give the phase state and the average of its t-copy projectors. Theorem 5.1 supplies the local plus measurement.",
+          "hypotheses": "The target quantifies positive address-qubit and copy counts, two weights from zero through 2^n, and a binary effect with both outcomes positive semidefinite. Both hypotheses have probability one half.",
+          "reviewer": "site-review-jyf9m7M-t9kneCI5JebOCLLkvpsEtiJJhHenfTlrDnA",
+          "scope": "This is finite-copy discrimination on the output address states with equal hypothesis priors. Remark 5.3 and §6.3 separately ask about the optimal asymptotic exponent. Remark 5.4 discusses coherent oracle access in a different model.",
+          "source_statement": "The last clause of Remark 5.3 asks for plus-count sufficiency for optimal discrimination in the exact-weight model. The frozen problem uses the equal hypothesis priors of Theorem 5.1(c)."
+        },
+        "dependencies": "The target imports Mathlib for finite sums, complex matrices, conjugation, square roots, traces and positive semidefiniteness. The TrureTuring citation supplies separate evidence for the negation.",
+        "domains": "The natural numbers n and t are positive. Memories are Boolean functions on Fin (2 ^ n), joint effects are complex matrices indexed by t-tuples of addresses, and decisions are Boolean functions on Fin (t + 1).",
+        "evidence": {
+          "audit_sha256": "72ee4c9711b73e728f8b635446a080d938a53b2378c82c6140b1e26a903e1df8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f549f88ba8e3d25cd6f0f5071163bf2076a89b8710482824f2ecd54015920b30"
+        },
+        "nonvacuity": "Each admitted exact-weight class contains a function that is true on its first m addresses. The effect zero is admissible, and both constant Boolean decisions exist on every admitted count domain.",
+        "preparer": "site-publication-940dae789a1dd5a10f72344c876e53feabf44843",
+        "reviewer": "site-review-jyf9m7M-t9kneCI5JebOCLLkvpsEtiJJhHenfTlrDnA",
+        "source_sha256": "0412f60ebda7acc150c42ec256d90d871f1d63b87f0e2d8db4ed85785b7c4277",
+        "target_digest": "f7292984df70f8d4a3347b23f921be4d8021e5eb641f033805d2e302f9b8806c"
+      },
       "source": {
         "authors": [
           "Leonardo Bohac"
@@ -34,7 +58,7 @@
         "revision": "940dae789a1dd5a10f72344c876e53feabf44843",
         "sha256": "0412f60ebda7acc150c42ec256d90d871f1d63b87f0e2d8db4ed85785b7c4277"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f7292984df70f8d4a3347b23f921be4d8021e5eb641f033805d2e302f9b8806c"
     }
   }

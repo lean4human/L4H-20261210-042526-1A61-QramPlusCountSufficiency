@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint t equal to one reproduces the single-copy setting. Identical and complementary weights are included in the domain.",
+      "clause": "domains",
+      "conclusion": "The proposition compares tests on the same t-register space for one common choice of address size and two weights.",
+      "definitions": "Section 2.1 uses n address qubits and N equal to two to the power n. Definition 3.3 indexes the exact-weight classes by m.",
+      "dependencies": "Fin (2 ^ n) realizes the zero-based address set and a function out of Fin t represents a joint basis index.",
+      "hypotheses": "Both weight bounds are inclusive. The restriction to positive n describes the nontrivial address space, and Theorem 5.1 takes t at least one.",
+      "nonvacuity": "There are admissible sizes and weights, including n equal to one and the weight endpoints zero and two.",
+      "quantifiers": "All positive n and t are quantified before both natural weights and the effect. A count decision can depend on the chosen instance.",
+      "scope_and_credit": "The address domain and exact-weight indexing come from Bohac’s model. The site fixes the positive-register range and equal-prior case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The classes for m equal to zero and m equal to N consist of the constant-false and constant-true functions respectively.",
+      "clause": "exact_weight_sampling",
+      "conclusion": "The induced state will place the same mass on each memory of the prescribed weight.",
+      "definitions": "The Lean weight is the cardinality of the true-address filter. Its weightClass filters all finite Boolean functions by that cardinality.",
+      "dependencies": "This uses finite function enumeration and Finset.filter. The copyState definition uses the resulting cardinality as its averaging denominator.",
+      "hypotheses": "The class is sampled uniformly, conditional on the chosen hypothesis. Hypothesis probabilities are specified separately.",
+      "nonvacuity": "For any m bounded by N, the indicator of the first m addresses supplies a member and gives positive class cardinality.",
+      "quantifiers": "For each admitted hypothesis the distribution runs over every Boolean memory in the specified weight class.",
+      "scope_and_credit": "Definition 3.3, §3.2 and Remark 3.4 specify the ensemble prior. It describes the average over a fixed hypothesis class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant-false memory gives the all-plus ket. The constant-true memory gives its negative and the same rank-one density operator.",
+      "clause": "phase_address_state",
+      "conclusion": "The function of addresses in Lean represents the normalized address ket of Lemma 2.4, Eq. (5).",
+      "definitions": "The coefficient is negative one raised to the Boolean value as a natural exponent, divided by the square root of N.",
+      "dependencies": "Real.sqrt is embedded into the complex amplitude denominator. The Boolean-to-natural conversion supplies exactly the sign exponent.",
+      "hypotheses": "The Boolean values are zero and one and the address count is positive, so the signs and denominator are well defined.",
+      "nonvacuity": "All N amplitudes have squared magnitude one over N, which gives the state unit norm for each admitted memory.",
+      "quantifiers": "For each Boolean memory and each address, the phase-state amplitude is specified individually.",
+      "scope_and_credit": "Bohac’s Eq. (5) supplies the state on the address register after the query with the specified probes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When t equals one, the mixture is the single-copy ensemble. Complementing every bit changes only the phase of each ket.",
+      "clause": "persistent_copy_mixture",
+      "conclusion": "The resulting matrix is the induced t-copy mixed state of Eq. (13), indexed here by m instead of p.",
+      "definitions": "The product multiplies the ket coordinate by the conjugate bra coordinate in each register. The reciprocal class size makes it a uniform average.",
+      "dependencies": "The definition uses the phase amplitude, the exact-weight filter, pointwise complex conjugation and a finite product.",
+      "hypotheses": "A single sampled memory remains fixed across the queries. Conditioned on that memory the t registers form a product state.",
+      "nonvacuity": "The admitted weight class is nonempty and every summand is a normalized density matrix, so the mixture has trace one.",
+      "quantifiers": "There is one class sum over f, and each summand contains a product over all t register positions.",
+      "scope_and_credit": "Section 3.2 and Eq. (13) fix the persistent-memory state space used by the finite-copy question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and the identity are both permitted effects and implement the two constant hypothesis decisions.",
+      "clause": "binary_effect",
+      "conclusion": "The first outcome decides for the weight indexed by zero, and the complementary outcome decides for the weight indexed by one.",
+      "definitions": "The test effects are one matrix e and its complement. The two PosSemidef premises are the matrix form of the effect interval.",
+      "dependencies": "Matrix identity and positive semidefiniteness give the Loewner inequalities, and successProb assigns the two effects to their hypotheses.",
+      "hypotheses": "Both e and the identity minus e must be positive semidefinite. The effects sum to the identity on the joint address space.",
+      "nonvacuity": "There are always valid binary tests. The zero matrix and its identity complement supply one example.",
+      "quantifiers": "For a fixed address size, copy count and pair of weights the proposition ranges over every effect on the joint space.",
+      "scope_and_credit": "Remark 5.3 compares with a joint Helstrom measurement on the output states. This target uses the full binary POVM class on those states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the mixtures coincide, the two trace terms sum before weighting to the trace of that mixture, which is one.",
+      "clause": "equal_prior_success",
+      "conclusion": "The sum gives the probability of a correct decision under the specified labeling of the binary outcomes.",
+      "definitions": "The first trace pairs the m₀ mixture with e. The second pairs the m₁ mixture with its complement. Lean writes both traces as real quantities.",
+      "dependencies": "Both traces are real for the valid Hermitian factors by complex conjugation and cyclicity of the trace. Taking their real parts agrees with the Born-rule expression.",
+      "hypotheses": "Equal priors follow the §4 setup and Theorem 5.1(c). The trace terms refer to valid effects on the same address space as the mixtures.",
+      "nonvacuity": "Either constant decision gives one-half success under equal priors, so the comparison has an attainable baseline.",
+      "quantifiers": "The same prior weight of one half is used for each hypothesis and every chosen effect.",
+      "scope_and_credit": "The prior assumption comes from Bohac. The displayed success probability is the standard binary Born-rule expansion of this comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to zero all positions carry the complement. For k equal to t all positions carry the plus projector.",
+      "clause": "plus_and_count_effects",
+      "conclusion": "The count projectors give the coarse-grained measurement whose outcomes are the possible plus counts in Theorem 5.1.",
+      "definitions": "The single-register projector is the outer product of the plus state. The joint count effect groups tensor products by the number of plus outcomes.",
+      "dependencies": "The construction uses the complex matrix outer product, Finset.powersetCard and the entrywise expression of a tensor product.",
+      "hypotheses": "The measured ket is normalized and the complementary effect is the identity minus its projector on the same register.",
+      "nonvacuity": "For each k from zero through t the indexing set of k-element subsets of Fin t is nonempty.",
+      "quantifiers": "Every address register gets the same two-effect measurement. For each k the sum covers every position set of size k.",
+      "scope_and_credit": "Bohac’s Lemma 2.4 supplies the plus vector and Theorem 5.1 supplies the local measurement and retention of the count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All counts including zero and t receive a decision, and the rule can be constant at either Boolean value.",
+      "clause": "deterministic_decision",
+      "conclusion": "This realizes the original comparison with decisions based solely on the statistics produced by the local plus measurement.",
+      "definitions": "The acceptance effect sums C_k exactly for counts on which the rule is true. The other count effects give the complementary decision.",
+      "dependencies": "The countTest definition uses Fin (t + 1) to enumerate the bins and countProj to turn an accepted set of bins into a matrix effect.",
+      "hypotheses": "The rule has only the observed count as input. The decision label true is assigned to the first weight hypothesis.",
+      "nonvacuity": "The finite rule space has two constant functions and includes any deterministic likelihood-ratio rule with fixed tie breaking.",
+      "quantifiers": "For the chosen test, the existential rule assigns one Boolean outcome to every count from zero through t.",
+      "scope_and_credit": "For binary success each count can choose the larger hypothesis contribution. A deterministic decision therefore attains the best success possible from the count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universally quantified claim includes the one-copy case covered by Theorem 4.1 and includes cases where the two states coincide.",
+      "clause": "sufficiency_direction",
+      "conclusion": "The inequality puts joint-test success on the left side and count-test success on the right side, expressing count sufficiency in the affirmative direction.",
+      "definitions": "The successProb function scores both the chosen joint effect and the effect that countTest builds from the deterministic rule on counts.",
+      "dependencies": "The set of joint effects is compact in finite dimension and success is continuous, while the set of count rules is finite. The comparison expresses equality of the two optimal successes.",
+      "hypotheses": "The parameters are natural and bounded as stated. The two positivity premises and equal prior convention apply to the binary comparison.",
+      "nonvacuity": "A joint effect with strictly larger success than all count rules suffices to refute the proposition, as the fixed upstream theorem demonstrates.",
+      "quantifiers": "For every permitted parameter tuple and joint effect there exists a count-based rule. This follows the source question on optimal finite-copy discrimination.",
+      "scope_and_credit": "Bohac poses the sufficiency question in Remark 5.3. TrureTuring’s later formal result refutes the equal-prior instance, and the exponent question has its own source coordinate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f549f88ba8e3d25cd6f0f5071163bf2076a89b8710482824f2ecd54015920b30",
+  "repository": "lean4human/L4H-20261210-042526-1A61-QramPlusCountSufficiency",
+  "reviewer_operation": "site-review-jyf9m7M-t9kneCI5JebOCLLkvpsEtiJJhHenfTlrDnA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review follows the final clause of Bohac’s Remark 5.3 and the definitions it invokes. It tracks the exact-weight and equal-prior setup, the phase state, the persistent t-copy mixture, valid binary effects, Born-rule success, each count effect and the quantifier order for dominance by a count rule. It also checks the independent exponent question in the preceding clause and §6.3. The hypotheses, constructions and inequality from the frozen manuscript are all represented in the same Lean proposition.",
+  "source_digest": "0412f60ebda7acc150c42ec256d90d871f1d63b87f0e2d8db4ed85785b7c4277",
+  "target_id": "proposition"
+}

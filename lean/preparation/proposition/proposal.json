@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,t\\ge 1$ be integers and let $m_0,m_1\\in\\{0,\\ldots,2^n\\}$ be the two exact weights, with prior probability $1/2$ for each hypothesis. Given any binary quantum test $\\{E,I-E\\}$ on the $t$ address registers with $0\\le E\\le I$, use the first outcome to decide for $m_0$ and the second for $m_1$. Its success probability is",
+      "id": "domains",
+      "lean_fragment": "  ∀ n ≥ 1, ∀ t ≥ 1, ∀ m₀ m₁, m₀ ≤ 2 ^ n → m₁ ≤ 2 ^ n →\n    ∀ e : Matrix (Fin t → Fin (2 ^ n)) (Fin t → Fin (2 ^ n)) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $N=2^n$. Under hypothesis $m$, draw a function $f\\colon\\{0,\\ldots,N-1\\}\\to\\{0,1\\}$ uniformly from the set $F_m$ of functions taking value $1$ at exactly $m$ addresses. The same $f$ is used for all $t$ queries. Set",
+      "id": "exact_weight_sampling",
+      "lean_fragment": "noncomputable def BohacQramCount.weight {n : ℕ} (f : Fin (2 ^ n) → Bool) : ℕ :=\n  (Finset.univ.filter fun x => f x = true).card\n\n/-- The uniform prior is supported on all memories of exactly this weight. -/\nnoncomputable def BohacQramCount.weightClass (n m : ℕ) : Finset (Fin (2 ^ n) → Bool) :=\n  Finset.univ.filter fun f => BohacQramCount.weight f = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|\\psi_f\\rangle=N^{-1/2}\\sum_{a=0}^{N-1}(-1)^{f(a)}|a\\rangle,\\qquad",
+      "id": "phase_address_state",
+      "lean_fragment": "noncomputable def BohacQramCount.addressState (n : ℕ) (f : Fin (2 ^ n) → Bool) : Fin (2 ^ n) → ℂ :=\n  fun x => (-1 : ℂ) ^ (f x).toNat / (Real.sqrt (2 ^ n) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $N=2^n$. Under hypothesis $m$, draw a function $f\\colon\\{0,\\ldots,N-1\\}\\to\\{0,1\\}$ uniformly from the set $F_m$ of functions taking value $1$ at exactly $m$ addresses. The same $f$ is used for all $t$ queries. Set\n\n$$\n|\\psi_f\\rangle=N^{-1/2}\\sum_{a=0}^{N-1}(-1)^{f(a)}|a\\rangle,\\qquad\n\\rho_m^{(t)}=\\frac{1}{|F_m|}\\sum_{f\\in F_m}(|\\psi_f\\rangle\\langle\\psi_f|)^{\\otimes t}.\n$$",
+      "id": "persistent_copy_mixture",
+      "lean_fragment": "noncomputable def BohacQramCount.copyState (n t m : ℕ) :\n    Matrix (Fin t → Fin (2 ^ n)) (Fin t → Fin (2 ^ n)) ℂ :=\n  (1 / (BohacQramCount.weightClass n m).card : ℂ) •\n    ∑ f ∈ BohacQramCount.weightClass n m, Matrix.of fun x y =>\n      ∏ i, BohacQramCount.addressState n f (x i) * star (BohacQramCount.addressState n f (y i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n,t\\ge 1$ be integers and let $m_0,m_1\\in\\{0,\\ldots,2^n\\}$ be the two exact weights, with prior probability $1/2$ for each hypothesis. Given any binary quantum test $\\{E,I-E\\}$ on the $t$ address registers with $0\\le E\\le I$, use the first outcome to decide for $m_0$ and the second for $m_1$. Its success probability is",
+      "id": "binary_effect",
+      "lean_fragment": "    ∀ e : Matrix (Fin t → Fin (2 ^ n)) (Fin t → Fin (2 ^ n)) ℂ,\n      e.PosSemidef → (1 - e).PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n,t\\ge 1$ be integers and let $m_0,m_1\\in\\{0,\\ldots,2^n\\}$ be the two exact weights, with prior probability $1/2$ for each hypothesis. Given any binary quantum test $\\{E,I-E\\}$ on the $t$ address registers with $0\\le E\\le I$, use the first outcome to decide for $m_0$ and the second for $m_1$. Its success probability is\n\n$$\nP_{\\mathrm{succ}}(E)=\\tfrac12\\operatorname{Tr}(\\rho_{m_0}^{(t)}E)\n+\\tfrac12\\operatorname{Tr}(\\rho_{m_1}^{(t)}(I-E)).\n$$",
+      "id": "equal_prior_success",
+      "lean_fragment": "noncomputable def BohacQramCount.successProb (n t m₀ m₁ : ℕ)\n    (e : Matrix (Fin t → Fin (2 ^ n)) (Fin t → Fin (2 ^ n)) ℂ) : ℝ :=\n  (1 / 2 : ℝ) * (Matrix.trace (BohacQramCount.copyState n t m₀ * e)).re +\n    (1 / 2 : ℝ) * (Matrix.trace (BohacQramCount.copyState n t m₁ * (1 - e))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_+=|+\\rangle\\langle+|$, where $|+\\rangle=N^{-1/2}\\sum_{a=0}^{N-1}|a\\rangle$. Measure $\\{P_+,I-P_+\\}$ on each register. The effect $C_k$ for exactly $k$ plus outcomes sums all tensor-product effects with $P_+$ in $k$ positions and $I-P_+$ in the rest. The rule $g$ has acceptance effect $E_g=\\sum_{k:\\,g(k)=1}C_k$.",
+      "id": "plus_and_count_effects",
+      "lean_fragment": "noncomputable def BohacQramCount.plusProj (n : ℕ) : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ :=\n  Matrix.vecMulVec (BohacQramCount.plusState n) (star (BohacQramCount.plusState n))\n\n/-- The projector for exactly `k` plus outcomes in `t` registers. -/\nnoncomputable def BohacQramCount.countProj (n t k : ℕ) :\n    Matrix (Fin t → Fin (2 ^ n)) (Fin t → Fin (2 ^ n)) ℂ :=\n  ∑ s ∈ (Finset.univ : Finset (Fin t)).powersetCard k, Matrix.of fun x y =>\n    ∏ i, (if i ∈ s then BohacQramCount.plusProj n else 1 - BohacQramCount.plusProj n) (x i) (y i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such test admit a deterministic decision rule $g\\colon\\{0,\\ldots,t\\}\\to\\{0,1\\}$ using only the number of plus outcomes and achieving $P_{\\mathrm{succ}}(E_g)\\ge P_{\\mathrm{succ}}(E)$, where $g(k)=1$ decides for $m_0$?",
+      "id": "deterministic_decision",
+      "lean_fragment": "noncomputable def BohacQramCount.countTest (n t : ℕ) (g : Fin (t + 1) → Bool) :\n    Matrix (Fin t → Fin (2 ^ n)) (Fin t → Fin (2 ^ n)) ℂ :=\n  ∑ k : Fin (t + 1), if g k then BohacQramCount.countProj n t k else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such test admit a deterministic decision rule $g\\colon\\{0,\\ldots,t\\}\\to\\{0,1\\}$ using only the number of plus outcomes and achieving $P_{\\mathrm{succ}}(E_g)\\ge P_{\\mathrm{succ}}(E)$, where $g(k)=1$ decides for $m_0$?",
+      "id": "sufficiency_direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n ≥ 1, ∀ t ≥ 1, ∀ m₀ m₁, m₀ ≤ 2 ^ n → m₁ ≤ 2 ^ n →\n    ∀ e : Matrix (Fin t → Fin (2 ^ n)) (Fin t → Fin (2 ^ n)) ℂ,\n      e.PosSemidef → (1 - e).PosSemidef →\n        ∃ g : Fin (t + 1) → Bool,\n          BohacQramCount.successProb n t m₀ m₁ e ≤ BohacQramCount.successProb n t m₀ m₁ (BohacQramCount.countTest n t g)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-940dae789a1dd5a10f72344c876e53feabf44843",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition makes the equal-prior finite-copy question precise by comparing each binary joint effect with a deterministic decision on the local plus count. This comparison formulates the requested sufficiency of that statistic.",
+      "credit": "Leonardo Bohac posed the question in Remark 5.3 of arXiv:2512.17503v1, dated 19 December 2025. The independent formal refutation is TrureTuring’s QramCountStatisticInsufficiency.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "With a single memory reused across queries, the averaged address registers can carry correlations. Bohac asks whether the easily recorded plus count still retains enough information to attain optimal binary discrimination.",
+      "statement": "Let $n,t\\ge 1$ be integers and let $m_0,m_1\\in\\{0,\\ldots,2^n\\}$ be the two exact weights, with prior probability $1/2$ for each hypothesis. Given any binary quantum test $\\{E,I-E\\}$ on the $t$ address registers with $0\\le E\\le I$, use the first outcome to decide for $m_0$ and the second for $m_1$. Its success probability is\n\n$$\nP_{\\mathrm{succ}}(E)=\\tfrac12\\operatorname{Tr}(\\rho_{m_0}^{(t)}E)\n+\\tfrac12\\operatorname{Tr}(\\rho_{m_1}^{(t)}(I-E)).\n$$\n\nDoes every such test admit a deterministic decision rule $g\\colon\\{0,\\ldots,t\\}\\to\\{0,1\\}$ using only the number of plus outcomes and achieving $P_{\\mathrm{succ}}(E_g)\\ge P_{\\mathrm{succ}}(E)$, where $g(k)=1$ decides for $m_0$?",
+      "title": "Plus-count sufficiency for universal QRAM bias discrimination"
+    },
+    "zh": {
+      "contribution": "冻结命题明确给出等先验、有限副本的比较条件，要求每个合规的二元联合效应都可由一个仅依据加号总数的确定性规则达到至少同样的成功率。",
+      "credit": "Leonardo Bohac 于 2025 年 12 月 19 日的 arXiv:2512.17503v1 备注 5.3 提出此问。TrureTuring 在固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的 QramCountStatisticInsufficiency.result 给出独立的形式化否证。",
+      "motivation": "多次查询共用同一份存储器，因此对未知存储器取平均后，地址寄存器可以具有相关性。Bohac 问逐寄存器测量后保留加号总数是否仍足以实现最优二元判别。",
+      "statement": "设 $n,t\\ge 1$ 为整数，$m_0,m_1\\in\\{0,\\ldots,2^n\\}$ 为两个精确重量，两个假设的先验概率各为 $1/2$。对 $t$ 个地址寄存器上的任意二元量子检验 $\\{E,I-E\\}$，其中 $0\\le E\\le I$，第一个结果判为 $m_0$，第二个结果判为 $m_1$。其成功概率为\n\n$$\nP_{\\mathrm{succ}}(E)=\\tfrac12\\operatorname{Tr}(\\rho_{m_0}^{(t)}E)\n+\\tfrac12\\operatorname{Tr}(\\rho_{m_1}^{(t)}(I-E)).\n$$\n\n对每个这样的检验，是否都存在一个只使用加号结果个数的确定性判决规则 $g\\colon\\{0,\\ldots,t\\}\\to\\{0,1\\}$，使得 $P_{\\mathrm{succ}}(E_g)\\ge P_{\\mathrm{succ}}(E)$？约定 $g(k)=1$ 时判为 $m_0$。",
+      "title": "通用量子随机存取存储器偏置类判别中的加号计数充分性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042526-1A61-QramPlusCountSufficiency",
+  "review_scope": {
+    "boundary_cases": "The target includes t = 1, weights zero and 2^n, identical weights and complementary weights. Counts zero and t correspond to the all-complement and all-plus position patterns.",
+    "correspondence": {
+      "conclusion": "For each joint effect there must exist a Boolean decision on the observed count whose equal-prior success is at least that of the effect. The frozen target asserts sufficiency in the affirmative direction.",
+      "correspondence": "Indexing p by m divided by N and expanding the class expectation and the count effects into finite sums matches the Lean matrices entry by entry. The real traces give the same Born-rule success probability.",
+      "definitions": "Definition 3.3 fixes the weight classes. Section 3.2 supplies uniform persistent sampling. Lemma 2.4 and Eq. (13) give the phase state and the average of its t-copy projectors. Theorem 5.1 supplies the local plus measurement.",
+      "hypotheses": "The target quantifies positive address-qubit and copy counts, two weights from zero through 2^n, and a binary effect with both outcomes positive semidefinite. Both hypotheses have probability one half.",
+      "reviewer": "site-review-jyf9m7M-t9kneCI5JebOCLLkvpsEtiJJhHenfTlrDnA",
+      "scope": "This is finite-copy discrimination on the output address states with equal hypothesis priors. Remark 5.3 and §6.3 separately ask about the optimal asymptotic exponent. Remark 5.4 discusses coherent oracle access in a different model.",
+      "source_statement": "The last clause of Remark 5.3 asks for plus-count sufficiency for optimal discrimination in the exact-weight model. The frozen problem uses the equal hypothesis priors of Theorem 5.1(c)."
+    },
+    "dependencies": "The target imports Mathlib for finite sums, complex matrices, conjugation, square roots, traces and positive semidefiniteness. The TrureTuring citation supplies separate evidence for the negation.",
+    "domains": "The natural numbers n and t are positive. Memories are Boolean functions on Fin (2 ^ n), joint effects are complex matrices indexed by t-tuples of addresses, and decisions are Boolean functions on Fin (t + 1).",
+    "nonvacuity": "Each admitted exact-weight class contains a function that is true on its first m addresses. The effect zero is admissible, and both constant Boolean decisions exist on every admitted count domain.",
+    "preparer": "site-publication-940dae789a1dd5a10f72344c876e53feabf44843",
+    "reviewer": "site-review-jyf9m7M-t9kneCI5JebOCLLkvpsEtiJJhHenfTlrDnA",
+    "source_sha256": "0412f60ebda7acc150c42ec256d90d871f1d63b87f0e2d8db4ed85785b7c4277",
+    "target_digest": "f7292984df70f8d4a3347b23f921be4d8021e5eb641f033805d2e302f9b8806c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leonardo Bohac"
+    ],
+    "locator": "arXiv:2512.17503v1, p. 8, Remark 5.3, the clause asking whether the plus-count statistic is sufficient, for equal hypothesis priors as in Theorem 5.1(c).",
+    "path": "README.md",
+    "prior_credit": "Leonardo Bohac posed the sufficiency question. TrureTuring’s fixed declaration QramCountStatisticInsufficiency.result refutes the equal-prior assertion with a four-address, two-copy example.",
+    "revision": "940dae789a1dd5a10f72344c876e53feabf44843",
+    "sha256": "0412f60ebda7acc150c42ec256d90d871f1d63b87f0e2d8db4ed85785b7c4277"
+  },
+  "source_digest": "0412f60ebda7acc150c42ec256d90d871f1d63b87f0e2d8db4ed85785b7c4277",
+  "sources": {
+    "README.md": {
+      "sha256": "0412f60ebda7acc150c42ec256d90d871f1d63b87f0e2d8db4ed85785b7c4277"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset Matrix\nopen scoped BigOperators ComplexOrder\n\n/-- The number of true addresses of a Boolean memory. -/\nnoncomputable def BohacQramCount.weight {n : ℕ} (f : Fin (2 ^ n) → Bool) : ℕ :=\n  (Finset.univ.filter fun x => f x = true).card\n\n/-- The uniform prior is supported on all memories of exactly this weight. -/\nnoncomputable def BohacQramCount.weightClass (n m : ℕ) : Finset (Fin (2 ^ n) → Bool) :=\n  Finset.univ.filter fun f => BohacQramCount.weight f = m\n\n/-- The normalized phase address state produced by one query. -/\nnoncomputable def BohacQramCount.addressState (n : ℕ) (f : Fin (2 ^ n) → Bool) : Fin (2 ^ n) → ℂ :=\n  fun x => (-1 : ℂ) ^ (f x).toNat / (Real.sqrt (2 ^ n) : ℂ)\n\n/-- The all-plus address state. -/\nnoncomputable def BohacQramCount.plusState (n : ℕ) : Fin (2 ^ n) → ℂ := BohacQramCount.addressState n (fun _ => false)\n\n/-- The induced state of copies of the same uniformly sampled exact-weight memory. -/\nnoncomputable def BohacQramCount.copyState (n t m : ℕ) :\n    Matrix (Fin t → Fin (2 ^ n)) (Fin t → Fin (2 ^ n)) ℂ :=\n  (1 / (BohacQramCount.weightClass n m).card : ℂ) •\n    ∑ f ∈ BohacQramCount.weightClass n m, Matrix.of fun x y =>\n      ∏ i, BohacQramCount.addressState n f (x i) * star (BohacQramCount.addressState n f (y i))\n\n/-- The single-register plus projector. -/\nnoncomputable def BohacQramCount.plusProj (n : ℕ) : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ :=\n  Matrix.vecMulVec (BohacQramCount.plusState n) (star (BohacQramCount.plusState n))\n\n/-- The projector for exactly `k` plus outcomes in `t` registers. -/\nnoncomputable def BohacQramCount.countProj (n t k : ℕ) :\n    Matrix (Fin t → Fin (2 ^ n)) (Fin t → Fin (2 ^ n)) ℂ :=\n  ∑ s ∈ (Finset.univ : Finset (Fin t)).powersetCard k, Matrix.of fun x y =>\n    ∏ i, (if i ∈ s then BohacQramCount.plusProj n else 1 - BohacQramCount.plusProj n) (x i) (y i)\n\n/-- Equal-prior success, accepting the first weight with effect `e`. -/\nnoncomputable def BohacQramCount.successProb (n t m₀ m₁ : ℕ)\n    (e : Matrix (Fin t → Fin (2 ^ n)) (Fin t → Fin (2 ^ n)) ℂ) : ℝ :=\n  (1 / 2 : ℝ) * (Matrix.trace (BohacQramCount.copyState n t m₀ * e)).re +\n    (1 / 2 : ℝ) * (Matrix.trace (BohacQramCount.copyState n t m₁ * (1 - e))).re\n\n/-- A deterministic decision rule using only the number of plus outcomes. -/\nnoncomputable def BohacQramCount.countTest (n t : ℕ) (g : Fin (t + 1) → Bool) :\n    Matrix (Fin t → Fin (2 ^ n)) (Fin t → Fin (2 ^ n)) ℂ :=\n  ∑ k : Fin (t + 1), if g k then BohacQramCount.countProj n t k else 0\n\n/-- Sufficiency of the plus count for every equal-prior exact-weight test. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n ≥ 1, ∀ t ≥ 1, ∀ m₀ m₁, m₀ ≤ 2 ^ n → m₁ ≤ 2 ^ n →\n    ∀ e : Matrix (Fin t → Fin (2 ^ n)) (Fin t → Fin (2 ^ n)) ℂ,\n      e.PosSemidef → (1 - e).PosSemidef →\n        ∃ g : Fin (t + 1) → Bool,\n          BohacQramCount.successProb n t m₀ m₁ e ≤ BohacQramCount.successProb n t m₀ m₁ (BohacQramCount.countTest n t g)\n",
+    "state": "preparing",
+    "target_digest": "f7292984df70f8d4a3347b23f921be4d8021e5eb641f033805d2e302f9b8806c"
+  },
+  "target_id": "proposition"
+}
